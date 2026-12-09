@@ -2,9 +2,25 @@
 
 Página web del cuadernillo de autocuidado creado por Isaac Paguana.
 
-- `index.html`: la página completa (estilos, animaciones y lógica en un solo archivo).
+- `index.html`: la página (estilos, animaciones y lógica).
 - `isaac.jpg`: foto del creador.
+- `api/`: funciones de Vercel para los mensajes de la comunidad y la moderación.
+  - `GET /api/data`: consejos, mensajes aprobados y presentación del creador.
+  - `POST /api/enviar`: los visitantes envían consejos o experiencias (sin cuenta). Máximo 5 por hora por persona.
+  - `POST /api/admin`: moderación, protegida con contraseña.
 
-Versión publicada (con base de datos y moderación): https://claude.ai/artifact/A4kCxftEg8SZxSfmqrZFg1
+## Desplegar en Vercel
 
-Los consejos, los mensajes de la comunidad y la presentación del creador se guardan en la base de datos del artifact de Claude y se editan desde el panel de moderación de la página.
+1. En Vercel: **Add New → Project** e importa este repositorio (sin cambiar nada de la configuración).
+2. En el proyecto: **Storage → Create Database → Upstash for Redis** (plan gratuito) y conéctalo al proyecto. Esto crea las variables `KV_REST_API_URL` y `KV_REST_API_TOKEN`.
+3. En **Settings → Environment Variables** añade `ADMIN_PASSWORD` con la contraseña de moderación (mínimo 6 caracteres).
+4. **Deployments → Redeploy** para que tome las variables.
+
+## Moderar
+
+Al final de la página, en el pie, está **Acceso de moderación**. Con la contraseña aparecen:
+- el panel para aprobar o descartar mensajes y retirar los publicados,
+- los botones para añadir, editar y borrar consejos,
+- el editor de la biografía y la labor social de Isaac.
+
+Las fotos de ambiente son de Unsplash (licencia libre).
