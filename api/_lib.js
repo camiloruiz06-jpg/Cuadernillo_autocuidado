@@ -7,7 +7,7 @@ export const redis = url && token ? new Redis({ url, token }) : null;
 
 export const CATS = ["Cuerpo", "Mente", "Emociones", "Relaciones", "Descanso"];
 
-const DEF_TIPS = [
+export const DEF_TIPS = [
   ["Cuerpo", "Agua, agua y más agua", "Con el calor de La Arenosa, carga tu botella y toma antes de tener sed."],
   ["Cuerpo", "Camina con la brisa", "Sal al atardecer por el Gran Malecón o por tu barrio, cuando baja el sol y entra la brisa."],
   ["Cuerpo", "Come fruta de aquí", "Mango, guayaba, patilla o corozo: la fruta de temporada alimenta y refresca."],
@@ -63,9 +63,9 @@ export async function ensureSeed() {
 }
 
 export function isAdmin(req) {
-  const pass = process.env.ADMIN_PASSWORD || "";
-  const got = String(req.headers["x-admin-key"] || "");
-  if (pass.length < 6 || !got) return false;
+  const pass = (process.env.ADMIN_PASSWORD || "").trim();
+  const got = String(req.headers["x-admin-key"] || "").trim();
+  if (pass.length < 4 || !got) return false;
   const a = Buffer.from(pass), b = Buffer.from(got);
   return a.length === b.length && timingSafeEqual(a, b);
 }
@@ -75,5 +75,5 @@ export function noStore(res) {
 }
 
 export function noDb(res) {
-  return res.status(503).json({ error: "Base de datos no configurada" });
+  return res.status(503).json({ error: "Falta conectar la base de datos (Upstash for Redis) en Vercel." });
 }

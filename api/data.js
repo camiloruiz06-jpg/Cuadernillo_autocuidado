@@ -1,8 +1,9 @@
-import { redis, ensureSeed, hvals, DEF_CREADOR, noDb } from "./_lib.js";
+import { redis, ensureSeed, hvals, DEF_CREADOR, DEF_TIPS } from "./_lib.js";
 
 export default async function handler(req, res) {
   if (req.method !== "GET") return res.status(405).end();
-  if (!redis) return noDb(res);
+  // Sin base de datos la página igual muestra los consejos de fábrica.
+  if (!redis) return res.json({ consejos: DEF_TIPS, publicados: [], creador: DEF_CREADOR, sinBaseDeDatos: true });
   try {
     await ensureSeed();
     const [consejos, publicados, creador] = await Promise.all([
@@ -18,6 +19,6 @@ export default async function handler(req, res) {
     });
   } catch (e) {
     console.error(e);
-    res.status(500).json({ error: "Error al leer los datos" });
+    res.json({ consejos: DEF_TIPS, publicados: [], creador: DEF_CREADOR, sinBaseDeDatos: true });
   }
 }

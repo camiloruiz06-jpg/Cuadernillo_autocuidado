@@ -452,7 +452,7 @@ function renderBio(){const c=creador||{};$("#bio").textContent=c.bio||"";$("#lab
  if(key&&document.activeElement!==$("#bioIn")&&document.activeElement!==$("#labIn")){$("#bioIn").value=c.bio||"";$("#labIn").value=(c.labores||[]).join("\n")}}
 
 /* ---------- admin ---------- */
-async function loadPend(){try{const r=await api("/api/admin",{accion:"pendientes"});pend=r.pendientes||[];renderPend();return true}catch(e){if(e.status===401)logout();return false}}
+let lastErr="";async function loadPend(){try{const r=await api("/api/admin",{accion:"pendientes"});pend=r.pendientes||[];renderPend();return true}catch(e){lastErr=e.message;if(e.status===401)logout();return false}}
 function renderPend(){
  $("#pCount").textContent=pend.length?`(${pend.length})`:"";$("#modLink").textContent=pend.length?`Moderar (${pend.length})`:"Moderar";
  $("#pend").innerHTML=pend.length?pend.map(p=>`<div class="card-a"><p>${esc(p.texto)}</p><small>${esc(p.nombre||"Anónimo")} · ${esc(p.tipo)} · ${esc(new Date(p.creado||0).toLocaleString("es-CO"))}</small>
@@ -464,7 +464,7 @@ $("#logout").addEventListener("click",logout);
 $("#loginBtn").addEventListener("click",()=>{$("#loginMsg").textContent="";$("#dlgLogin").showModal()});
 $("#loginForm").addEventListener("submit",async e=>{e.preventDefault();key=$("#pw").value;$("#loginMsg").textContent="Comprobando…";
  if(await loadPend()){try{sessionStorage.setItem("cuad-key",key)}catch(e){}$("#pw").value="";$("#dlgLogin").close();enterAdmin();location.hash="admin"}
- else{key="";$("#loginMsg").textContent="Contraseña incorrecta."}});
+ else{key="";$("#loginMsg").textContent=lastErr||"Contraseña incorrecta."}});
 $("#admin").addEventListener("click",async e=>{
  const ok=e.target.closest("[data-ok]"),no=e.target.closest("[data-no]"),un=e.target.closest("[data-unpub]");const m=$("#admMsg");
  try{

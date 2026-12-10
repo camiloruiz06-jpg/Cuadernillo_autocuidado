@@ -3,8 +3,9 @@ import { redis, isAdmin, hvals, clean, newId, ensureSeed, CATS, noStore, noDb } 
 export default async function handler(req, res) {
   noStore(res);
   if (req.method !== "POST") return res.status(405).end();
-  if (!redis) return noDb(res);
+  if (!process.env.ADMIN_PASSWORD) return res.status(503).json({ error: "Falta la variable ADMIN_PASSWORD en Vercel (o falta hacer Redeploy después de crearla)." });
   if (!isAdmin(req)) return res.status(401).json({ error: "Contraseña incorrecta" });
+  if (!redis) return noDb(res);
   const b = req.body || {};
   const id = clean(b.id, 40);
   try {
