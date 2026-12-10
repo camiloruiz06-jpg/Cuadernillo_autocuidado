@@ -8,18 +8,18 @@ export const redis = url && token ? new Redis({ url, token }) : null;
 export const CATS = ["Cuerpo", "Mente", "Emociones", "Relaciones", "Descanso"];
 
 const DEF_TIPS = [
-  ["Cuerpo", "Bebe agua al despertar", "Antes del café o el celular, un vaso de agua. Tu cuerpo pasó horas sin hidratarse."],
-  ["Cuerpo", "Muévete 20 minutos", "Camina, baila o estírate. No tiene que ser ejercicio intenso para que te cambie el día."],
-  ["Cuerpo", "Come con calma", "Siéntate, deja la pantalla y saborea. Comer despacio también es cuidarse."],
+  ["Cuerpo", "Agua, agua y más agua", "Con el calor de La Arenosa, carga tu botella y toma antes de tener sed."],
+  ["Cuerpo", "Camina con la brisa", "Sal al atardecer por el Gran Malecón o por tu barrio, cuando baja el sol y entra la brisa."],
+  ["Cuerpo", "Come fruta de aquí", "Mango, guayaba, patilla o corozo: la fruta de temporada alimenta y refresca."],
   ["Mente", "Una cosa a la vez", "Elige la tarea más importante del día y termínala antes de abrir otra."],
   ["Mente", "Pausa de pantallas", "Una hora antes de dormir, deja el celular lejos de la cama."],
   ["Mente", "Escribe tres gracias", "Anota tres cosas buenas del día, aunque sean pequeñas. Entrena la mirada."],
   ["Emociones", "Nombra lo que sientes", "Decir “estoy triste” o “estoy cansado” le baja volumen a la emoción."],
-  ["Emociones", "Habla contigo con ternura", "Si no se lo dirías a un amigo, tampoco te lo digas a ti."],
+  ["Emociones", "Baila lo que sientes", "Pon una cumbia o una champeta y suéltate cinco minutos. Moverte cambia el ánimo."],
   ["Relaciones", "Di que no sin culpa", "Poner límites es una forma de respetarte a ti y a los demás."],
-  ["Relaciones", "Llama a alguien que quieres", "Diez minutos de conversación real pueden sostenerte toda la semana."],
+  ["Relaciones", "Siéntate en la terraza", "Saca la silla a la terraza y conversa con tu familia o tus vecinos, sin celular."],
   ["Descanso", "Duerme a la misma hora", "Un horario estable le enseña a tu cuerpo cuándo apagarse."],
-  ["Descanso", "Haz nada, a propósito", "Diez minutos sin producir nada. Descansar no se gana: se necesita."],
+  ["Descanso", "Haz nada, a propósito", "Diez minutos en la hamaca sin producir nada. Descansar no se gana: se necesita."],
 ].map((t, i) => ({ id: "d" + i, cat: t[0], titulo: t[1], texto: t[2], orden: i }));
 
 export const DEF_CREADOR = {
@@ -42,7 +42,7 @@ export async function hvals(key) {
 }
 
 export async function ensureSeed() {
-  if (await redis.set("seeded", "1", { nx: true })) {
+  if (await redis.set("seed:v2", "1", { nx: true })) {
     const m = {};
     for (const t of DEF_TIPS) m[t.id] = JSON.stringify(t);
     await redis.hset("consejos", m);

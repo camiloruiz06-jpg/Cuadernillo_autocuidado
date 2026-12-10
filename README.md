@@ -4,6 +4,7 @@ Página web del cuadernillo de autocuidado creado por Isaac Paguana.
 
 - `index.html`: la página (estilos, animaciones y lógica).
 - `isaac.jpg`: foto del creador.
+- `grupo.jpg`: foto del grupo en Barranquilla.
 - `api/`: funciones de Vercel para los mensajes de la comunidad y la moderación.
   - `GET /api/data`: consejos, mensajes aprobados y presentación del creador.
   - `POST /api/enviar`: los visitantes envían consejos o experiencias (sin cuenta). Máximo 5 por hora por persona.
@@ -23,4 +24,4 @@ Al final de la página, en el pie, está **Acceso de moderación**. Con la contr
 - los botones para añadir, editar y borrar consejos,
 - el editor de la biografía y la labor social de Isaac.
 
-Las fotos de ambiente son de Unsplash (licencia libre).
+Las fotos de ambiente de Barranquilla son de Unsplash (licencia libre).
