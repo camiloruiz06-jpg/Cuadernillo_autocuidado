@@ -1,8 +1,16 @@
 import { Redis } from "@upstash/redis";
 import { timingSafeEqual, randomBytes } from "node:crypto";
 
-const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+// Acepta los nombres de Vercel/Upstash, también con prefijo (p. ej. STORAGE_KV_REST_API_URL).
+const findEnv = (suffixes) => {
+  for (const sfx of suffixes) {
+    if (process.env[sfx]) return process.env[sfx];
+    const k = Object.keys(process.env).find((n) => n.endsWith("_" + sfx) && process.env[n]);
+    if (k) return process.env[k];
+  }
+};
+const url = findEnv(["KV_REST_API_URL", "UPSTASH_REDIS_REST_URL"]);
+const token = findEnv(["KV_REST_API_TOKEN", "UPSTASH_REDIS_REST_TOKEN"]);
 export const redis = url && token ? new Redis({ url, token }) : null;
 
 export const CATS = ["Cuerpo", "Mente", "Emociones", "Relaciones", "Descanso"];
